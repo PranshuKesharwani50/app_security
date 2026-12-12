@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:app_security/src/messages.g.dart';
+import 'package:shukwani_app_security/src/messages.g.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

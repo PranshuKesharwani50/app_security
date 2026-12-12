@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:app_security/app_security.dart';
+import 'package:shukwani_app_security/app_security.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
