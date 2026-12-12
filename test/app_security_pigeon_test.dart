@@ -12,7 +12,10 @@ void main() {
 
   test('initialize', () async {
     final api = FakeAppSecurityPluginApi();
-    expect(await api.initialize('https://example.com/api/verify'), '{"success":true}');
+    expect(
+      await api.initialize('https://example.com/api/verify'),
+      '{"success":true}',
+    );
   });
 }
 

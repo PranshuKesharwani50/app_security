@@ -6,28 +6,6 @@ The public Flutter API is designed to stay simple while Android and iOS use thei
 
 Release note: Review and test the complete registration and verification flow on both Android and iOS with your own project credentials and backend before using this package to make production access decisions. Local security checks are indicators, not proof that a device is compromised or safe.
 
-Features
-
-The current implementation includes the following collectors and checks, subject to platform availability:
-
-* Device and hardware information
-* Operating system information
-* Application information
-* Basic application-integrity indicators
-* Root detection on Android and jailbreak indicators on iOS
-* Emulator detection on Android and simulator detection on iOS
-* Debugger detection
-* Developer-options information where supported
-* Instrumentation indicators
-* Network connection information
-* Advertising identifier information where available and permitted
-* Encrypted security-report registration
-* Secure storage for the returned device ID
-* Verification-token forwarding to your backend
-* Runtime security monitoring where implemented and supported
-
-A check that is unavailable on a platform may be reported as unsupported. Do not interpret an unsupported result as a clean security result.
-
 Installation
 
 Add the package to your Flutter application:

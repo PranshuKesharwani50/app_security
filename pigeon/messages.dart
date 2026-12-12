@@ -4,9 +4,7 @@ import 'package:pigeon/pigeon.dart';
   PigeonOptions(
     dartOut: 'lib/src/messages.g.dart',
     kotlinOut: 'android/src/main/kotlin/com/example/app_security/Messages.g.kt',
-    kotlinOptions: KotlinOptions(
-      package: 'com.example.app_security',
-    ),
+    kotlinOptions: KotlinOptions(package: 'com.example.app_security'),
   ),
 )
 @HostApi()

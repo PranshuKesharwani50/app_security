@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 import 'package:shukwani_app_security/app_security.dart';
 
@@ -14,13 +13,12 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-
   String state = 'Verifying...';
 
-  void fetchInformations() async{
+  void fetchInformations() async {
     await AppSecure.initialize(
-      route: 'https://your-domain/api/verify-device', 
-      onVerificationDone: (response){
+      route: 'https://your-domain/api/verify-device',
+      onVerificationDone: (response) {
         setState(() {
           state = 'Verified';
         });
@@ -28,7 +26,7 @@ class _MyAppState extends State<MyApp> {
       },
       onError: (error) {
         setState(() {
-          state = 'Failed'; 
+          state = 'Failed';
         });
         debugPrint('DEVICE ERROR: $error');
       },
@@ -46,9 +44,7 @@ class _MyAppState extends State<MyApp> {
     return MaterialApp(
       home: Scaffold(
         appBar: AppBar(title: const Text('App security app')),
-        body: Center(
-          child: Text(state),
-        ),
+        body: Center(child: Text(state)),
       ),
     );
   }
