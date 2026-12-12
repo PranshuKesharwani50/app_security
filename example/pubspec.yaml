@@ -18,7 +18,7 @@ dependencies:
     sdk: flutter
   material_ui: ^1.1.0
 
-  app_security:
+  shukwani_app_security:
     # When depending on this package from a real application you should use:
     #   app_security: ^x.y.z
     # See https://dart.dev/tools/pub/dependencies#version-constraints
