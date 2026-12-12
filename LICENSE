@@ -1,0 +1,186 @@
+App Security
+
+App Security is a Flutter library developed by Shukwani Group that helps developers protect their applications by collecting device information and performing security verification.
+
+It provides a simple integration process for Android and iOS applications.
+
+Official Website
+
+https://appsecurity.shukwani.com
+
+Getting Started
+
+To use App Security, you first need to register your application on our official website and obtain your API credentials.
+
+1. Register Your Application
+
+1. Visit https://appsecurity.shukwani.com.
+2. Create an account or sign in.
+3. Open the application registration section.
+4. Register your application with the required details.
+5. After successful registration, you will receive:
+    * API Key (api_key)
+    * Project ID (project_id)
+
+Keep these credentials safe. They are required to initialize App Security.
+
+Installation
+
+Add App Security to your Flutter project.
+
+Using Flutter CLI:
+
+flutter pub add app_security
+
+Or manually add the dependency to your pubspec.yaml:
+
+dependencies:
+  app_security: ^1.0.0
+
+Run:
+
+flutter pub get
+
+Configuration
+
+After registering your application, configure your API credentials.
+
+Android Configuration
+
+Open:
+
+android/app/src/main/AndroidManifest.xml
+
+Add the following metadata inside the <application> element:
+
+<application
+    ...>
+    <meta-data
+        android:name="APP_SECURITY_API_KEY"
+        android:value="YOUR_API_KEY" />
+    <meta-data
+        android:name="APP_SECURITY_PROJECT_ID"
+        android:value="YOUR_PROJECT_ID" />
+</application>
+
+Make sure Internet permission is available:
+
+<uses-permission android:name="android.permission.INTERNET" />
+
+iOS Configuration
+
+Open:
+
+ios/Runner/Info.plist
+
+Add:
+
+<key>APP_SECURITY_API_KEY</key>
+<string>YOUR_API_KEY</string>
+<key>APP_SECURITY_PROJECT_ID</key>
+<string>YOUR_PROJECT_ID</string>
+
+Minimum iOS version: iOS 15.0.
+
+Import Package
+
+Import App Security into your Dart file:
+
+import 'package:app_security/app_security.dart';
+
+Initialize App Security
+
+Initialize the library by providing your backend verification endpoint.
+
+await AppSecure.initialize(
+  route: 'https://your-domain.com/api/verify_device',
+  onVerificationDone: (response) {
+    debugPrint('Verification successful: $response');
+  },
+  onError: (error) {
+    debugPrint('Verification failed: $error');
+  },
+);
+
+Initialization Parameters
+
+Parameter	Type	Required	Description
+route	String	Yes	Your backend HTTPS verification endpoint
+onVerificationDone	Function(String)	Yes	Called when verification completes successfully
+onError	Function(Object)?	No	Called when an error occurs
+
+Verification Process
+
+When you initialize App Security:
+
+1. The library collects available device and application information.
+2. The information is submitted to the App Security service for registration.
+3. The service validates your application credentials.
+4. The service returns a device ID and verification token.
+5. The library forwards the verification token to your backend endpoint.
+6. Your backend processes the verification request.
+7. The backend response is returned through onVerificationDone.
+
+Your backend is responsible for validating the verification request and deciding how your application should respond.
+
+Callback Handling
+
+Successful Verification
+
+onVerificationDone: (response) {
+  debugPrint('App Security Response: $response');
+}
+
+This callback receives the response returned by your backend verification endpoint.
+
+Error Handling
+
+onError: (error) {
+  debugPrint('App Security Error: $error');
+}
+
+This callback is invoked when initialization or verification encounters an error.
+
+We recommend always providing an error callback.
+
+Troubleshooting
+
+Invalid API Key or Project ID
+
+* Make sure your application is registered on the official website.
+* Verify that your API key is correct.
+* Verify that your project ID is correct.
+* Check that credentials are configured in the correct native configuration files.
+
+Verification Not Completing
+
+* Check your internet connection.
+* Verify that your backend endpoint uses HTTPS.
+* Check your backend API response.
+* Check Android Studio or Xcode logs for native errors.
+
+Registration Failed
+
+Make sure your application credentials are valid and your device has access to the App Security service.
+
+Future Updates
+
+App Security will continue to receive improvements and new security capabilities through future releases.
+
+License
+
+App Security is distributed under a proprietary license owned by Shukwani Group.
+
+Developers are permitted to use the library in personal and commercial applications. Modification, standalone redistribution, republishing, and resale are restricted.
+
+See the LICENSE file for complete terms.
+
+Publisher
+
+Shukwani Group
+
+Product: App Security
+
+Website: https://appsecurity.shukwani.com
+
+Copyright: © 2026 Shukwani Group. All Rights Reserved.
